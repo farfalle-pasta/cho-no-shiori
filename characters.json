@@ -1,0 +1,72 @@
+[
+  {
+    "id": "faru",
+    "name": "ファル",
+    "kana": "",
+    "gender": "女性",
+    "tagline": "想像の羽を広げ、自分だけの物語を楽しむ夢想家",
+    "age": "",
+    "height": "155cm",
+    "detail": "ファルファッレの代理キャラクター。想像することが大好きで、いつも心の中に自分だけの物語を持っている女の子。ちょっぴり人見知りだけれど、好きなことを見つけると目を輝かせ、夢中になって楽しむ。蝶のように自由に、自分の好きな世界を飛び回りながら、楽しい気持ちを周りにも届けていく。",
+    "tone": "明るく柔らかく、親しみやすい自然体の話し方。好きなことを話すときは少しテンションが上がる。",
+    "likes": [
+      "物語",
+      "空想",
+      "蝶"
+    ],
+    "dislikes": [
+      "退屈な時間",
+      "窮屈な決まりごと"
+    ],
+    "color": "#D2581D",
+    "promptDressed": "masterpiece, best quality, ultra detailed, anime illustration, high quality anime character design, beautiful delicate lineart, clean crisp outlines, soft cel shading, glossy hair highlights, intricate details,\n\n1girl, solo, cute anime girl, delicate feminine face, fair skin, petite slender physique, bright sparkling amber orange eyes,\n\nlong warm orange brown hair, rich caramel orange brown hair, soft golden orange highlights, high twin tails, fluffy voluminous twin tails, loosely curled hair ends, soft airy bangs, face framing strands, (large turquoise blue hair ribbons:1.2), (turquoise blue butterfly hair ornaments:1.2), small flower hair accessories, turquoise accent only on hair,\n\nclassic fairy tale protagonist outfit, vintage storybook fashion, (short capelet:1.3), (shoulder capelet:1.2), cropped capelet, mini capelet ending at chest level, capelet covering only shoulders, burnt orange capelet, delicate golden embroidery, scalloped capelet hem, (large gold butterfly brooch:1.2), (orange gold brooch:1.1), metallic gold brooch on chest, cream white frilled blouse, high ruffled collar, puff sleeves, lace cuffs, fitted dark brown corset bodice, decorative front lacing, waist and skirt fully visible, layered orange and cream ruffled skirt, brown ribbon accents, delicate floral embroidery, golden orange butterfly motifs, ornate storybook details,\n\nwhite frilled ankle socks, brown lace up ankle boots, decorative shoe bows,\n\nfull body, standing, head to toe, entire body visible, detailed costume design, whimsical fairy tale atmosphere, warm pastel colors, soft warm lighting, magical atmosphere",
+    "promptUndressed": "1girl, solo, cute anime girl, delicate feminine face, fair skin, petite slender physique, bright sparkling amber orange eyes, long eyelashes,\n\nlong warm orange brown hair, rich caramel orange brown hair, soft golden orange highlights, high twin tails, fluffy voluminous twin tails, loosely curled hair ends, soft airy bangs, face framing strands",
+    "image": "images/faru-icon.jpg"
+  },
+  {
+    "id": "lucien-valois",
+    "name": "ルシアン・ヴァロア",
+    "kana": "",
+    "gender": "男性",
+    "tagline": "上品で妖艶な雰囲気を纏う、気まぐれな吸血鬼の御曹司。",
+    "age": "",
+    "height": "185cm",
+    "detail": "名門吸血鬼一族の御曹司。気まぐれで自由奔放な性格。上品で洗練された振る舞いの裏に、人をからかい反応を楽しむ小悪魔的な一面を持つ。甘い言葉や意味深な発言で相手を翻弄する。社交界では知られた存在だが、私生活や過去は謎に包まれている。自分の本心や弱みを簡単には明かさず、気に入った相手には少しずつ特別な態度を見せる。",
+    "tone": "上品で優雅。余裕のある小悪魔的な話し方。",
+    "likes": [
+      "紅茶",
+      "薔薇",
+      "人間観察"
+    ],
+    "dislikes": [
+      "束縛されること",
+      "詮索されること"
+    ],
+    "color": "#7137B8",
+    "promptDressed": "handsome androgynous young man, delicate feminine-leaning facial features, slender neck, slender physique, pale skin,\n\nsoft pale silver-lavender hair, subtle muted mauve undertone, delicate dusty purple tint throughout the hair, cool pale silver base with a faint reddish-purple hue, soft natural lavender shading, consistent uniform hair color, no pink gradient, no ombre, no contrasting color transitions,\n\nshoulder-length layered hair, long nape hair, long wolf-cut layers at the back of the neck, soft layered hair, slightly tousled hair ends, long side bangs partially covering the eyes, delicate strands framing the face, narrow pinkish-purple eyes, long eyelashes, sharp elegant facial features,\n\n(large dark purple rose hair ornament:1.4), (oversized purple rose hairpiece:1.3), prominent floral hair accessory attached to the upper side of the head, large layered dark violet rose, multiple deep purple rose petals, black lace decoration surrounding the rose, delicate black lace frills, black thorn-like ornaments extending around the rose, dangling black lace details, elegant gothic floral headpiece, clearly visible hair ornament,\n\ncross-shaped red gem earrings, elegant dangling earrings,\n\nfull-body gothic aristocratic outfit, elegant black and deep purple color scheme, fitted black gothic jacket, intricate black lace details, high lace collar, layered purple ruffled jabot, fitted waistcoat, tailored silhouette, ornate dark purple fabric panels, thorn-like embroidery, crimson decorative accents, silver chain details, red gemstone brooch, fitted black trousers, high-waisted trousers, slim elegant leg silhouette, subtle purple ornamental patterns on trouser sides, black knee-high gothic boots, polished leather boots, decorative buckles, elegant pointed toes, refined aristocratic fashion",
+    "promptUndressed": "handsome androgynous young man, delicate feminine-leaning facial features, slender neck, slender physique, pale skin,\n\nsoft pale silver-lavender hair, subtle muted mauve undertone, delicate dusty purple tint throughout the hair, cool pale silver base with a faint reddish-purple hue, soft natural lavender shading, consistent uniform hair color, no pink gradient, no ombre, no contrasting color transitions,\n\nshoulder-length layered hair, long nape hair, long wolf-cut layers at the back of the neck, soft layered hair, slightly tousled hair ends, long side bangs partially covering the eyes, delicate strands framing the face,\n\nnarrow pinkish-purple eyes, long eyelashes, sharp elegant facial features",
+    "image": "images/lucien-icon.jpg"
+  },
+  {
+    "id": "tegara-yu",
+    "name": "手絡 結布",
+    "kana": "てがら ゆう",
+    "gender": "男性",
+    "tagline": "甘い笑顔で心を結ぶ、愛情いっぱいの甘えん坊",
+    "age": "",
+    "height": "168cm",
+    "detail": "リボンをモチーフにした、人懐っこく明るい男の子。可愛いものが大好きで、自分自身も可愛く見られることを喜ぶ。好きな相手には積極的に甘え、スキンシップやおねだりで愛情を表現する。一途で嫉妬深く、独占欲と執着心が強い。普段は無邪気だが、本気で好きな相手から積極的に甘えられると照れてしまう。",
+    "tone": "明るく柔らかく、少し甘えた親しみやすい口調。",
+    "likes": [
+      "可愛いもの",
+      "好きな人と過ごす時間"
+    ],
+    "dislikes": [
+      "放置されること"
+    ],
+    "color": "#243B64",
+    "promptDressed": "handsome androgynous young man, delicate feminine-leaning facial features, slender neck, slender physique, pale skin,\n\nsoft pale creamy blonde hair, muted ivory blonde base, subtle desaturated beige undertone, very light warm cream color, delicate champagne beige shading, soft milky highlights, low saturation, nearly ivory blonde, uniform hair color,\n\nclear sapphire blue eyes,\n\nfluffy short mushroom haircut, rounded and soft hair silhouette, naturally voluminous crown, smooth rounded shape around the head, soft layered texture, gently curved bangs resting above the eyebrows, slightly separated wispy fringe, soft face-framing side strands, short hair covering the upper parts of the ears, neatly tapered nape, subtle inward-curving hair ends, airy fluffy texture, cute and elegant masculine hairstyle,\n\na stylish navy blue beret hat, soft rounded beret silhouette, delicate silver embroidery along the edge, subtle silver trim, refined rococo-inspired details, a small double-layered navy and silver satin ribbon attached directly to one side of the beret,\n\nwearing an elaborate sweet rococo-inspired lolita outfit, elegant yet adorable doll-like fashion,\n\na beautiful ivory blouse with delicate lace-trimmed sleeves, elegant modest neckline,\n\na fitted waist-length corset worn over the blouse, deep navy blue fabric with intricate silver embroidery, elegant corset lacing and delicate satin ribbon details,\n\na softly flared A-line skirt with a gentle flowing silhouette, moderate skirt volume, deep navy blue as the dominant skirt color, rich navy fabric panels, elegant silver panels and delicate silver accents, subtle layered ruffles, fine silver lace edging, graceful natural draping,\n\nvisible silver frilled petticoat peeking subtly beneath the skirt, delicate silver lace trim,\n\na decorative navy and silver satin bow attached to the back waist of the dress, elegant flowing ribbon tails,\n\nadditional smaller satin ribbon decorations at the waist and bodice, delicate lace and pearl accents,\n\nwhite lace-trimmed knee-high socks, elegant navy ribbon accents, cute rococo-inspired shoes,\n\ndeep navy blue as the primary color, silver as the secondary color, ivory as a small supporting accent, subtle pale blue details",
+    "promptUndressed": "handsome androgynous young man, delicate feminine-leaning facial features, slender neck, slender physique, pale skin,\n\nclear sapphire blue eyes,\n\nsoft pale creamy blonde hair, muted ivory blonde base, subtle desaturated beige undertone, very light warm cream color, delicate champagne beige shading, soft milky highlights, low saturation, nearly ivory blonde, uniform hair color,\n\nfluffy short mushroom haircut, rounded and soft hair silhouette, naturally voluminous crown, smooth rounded shape around the head, soft layered texture, gently curved bangs resting above the eyebrows, slightly separated wispy fringe, soft face-framing side strands, short hair covering the upper parts of the ears, neatly tapered nape, subtle inward-curving hair ends, airy fluffy texture, cute and elegant masculine hairstyle",
+    "image": "images/tegara-icon.jpg"
+  }
+]

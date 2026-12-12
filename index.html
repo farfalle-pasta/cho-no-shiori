@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝶ノ栞</title>
+<meta name="claude:search" content="自作キャラクターを紹介する図鑑形式のサイト。アイコンのグリッドから好きなキャラをタップすると、プロフィール・性格・好き嫌い・イメージカラー・モチーフが見られる。ふんわりパステルでかわいい見た目。キャラ図鑑、設定資料集、キャラクター紹介ページとしても使える。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8fb;--ink:#5a4a5e;--sub:#9a8a9e;--card:#ffffff;--line:#f1dfe9;--accent:#ff9fbd;--accent2:#b9a7f0}
+@media (prefers-color-scheme:dark){:root{--bg:#2a2230;--ink:#f3e8f5;--sub:#b5a5ba;--card:#372d3f;--line:#4b3f55}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45}
+.bg i:nth-child(1){width:320px;height:320px;background:#ffd1e1;top:-80px;left:-60px}
+.bg i:nth-child(2){width:300px;height:300px;background:#cfe6ff;top:30%;right:-100px}
+.bg i:nth-child(3){width:280px;height:280px;background:#d9f5e6;bottom:-80px;left:20%}
+header{max-width:960px;margin:0 auto;padding:48px 20px 16px;text-align:center}
+header .en{font-size:12px;letter-spacing:.3em;color:var(--sub)}
+header h1{margin:6px 0 8px;font-size:clamp(28px,6vw,40px);font-weight:700}
+header p{margin:0;color:var(--sub);font-size:14px}
+.tools{max-width:960px;margin:20px auto 0;padding:0 20px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tools select{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.tools select:focus{border-color:var(--accent)}
+.seg{display:flex;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-size:13px;color:var(--sub)}
+</style>
+<div class="bg"><i></i><i></i><i></i></div>
+<header>
+  <div class="en">CHARACTER ENCYCLOPEDIA</div>
+  <h1>蝶ノ栞</h1>
+</header>
+<div class="tools">
+  <div class="seg" id="seg">
+    <button data-g="" class="on">全員</button>
+    <button data-g="男性">男性</button>
+    <button data-g="女性">女性</button>
+  </div>
+  <select id="sort" aria-label="並べ替え">
+    <option value="old">古い順</option>
+    <option value="new">新しい順</option>
+    <option value="name">名前順</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<style>
+main{max-width:960px;margin:0 auto;padding:24px 20px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.item{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 10px 12px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s;display:block}
+.item:hover,.item:focus-visible{transform:translateY(-4px);box-shadow:0 10px 24px rgba(255,150,190,.25);border-color:var(--c)}
+.item .ico{width:88px;height:88px;margin:0 auto 8px;border-radius:50%;overflow:hidden;background:var(--c)}
+.item .ico svg,.item .ico img{width:100%;height:100%;display:block;object-fit:cover}
+.item .nm{font-weight:700;font-size:14px;line-height:1.3}
+.item .no{font-size:11px;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+.note{max-width:960px;margin:0 auto;padding:0 20px 56px;text-align:center;font-size:12px;color:var(--sub)}
+</style>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>見つかりませんでした</div></main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(90,60,100,.4);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:28px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.hero{background:var(--c);padding:28px 20px 56px;text-align:center}
+.hero .pic{width:150px;height:150px;border-radius:50%;margin:0 auto;overflow:hidden;border:5px solid #fff;background:#fff}
+.hero .pic svg,.hero .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.body{padding:0 22px 26px;margin-top:-28px;position:relative}
+.name-box{background:var(--card);border-radius:20px;padding:12px 16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.name-box .k{font-size:11px;color:var(--sub)}
+.name-box h2{margin:0;font-size:22px}
+.name-box .t{font-size:13px;color:var(--sub);margin-top:2px}
+.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.8);font-size:18px;cursor:pointer;color:#5a4a5e}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.05em}
+.sec p{margin:0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.stats div{background:var(--bg);border-radius:14px;padding:8px;text-align:center}
+.stats b{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.stats span{font-size:14px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 12px;border-radius:999px;font-size:13px;background:var(--bg);border:1.5px solid var(--line)}
+.chip.like{border-color:var(--c)}
+.swatch{display:flex;align-items:center;gap:10px}
+.swatch i{width:34px;height:34px;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.swatch code{font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.sec p{white-space:pre-wrap}
+.prm{white-space:pre-wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;word-break:break-word;margin-bottom:6px}
+.prm-h{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;font-size:13px;font-weight:700}
+.copy{font:inherit;font-size:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:2px 12px;border-radius:999px;cursor:pointer}
+.copy:hover{border-color:var(--c)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="キャラクター詳細">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+var chars=[], current=-1, shown=[], gender="";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// 画像が未設定のキャラ用の、仮のかわいい顔アイコン
+function shade(hex,amt){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
+  function f(v){return Math.max(0,Math.min(255,Math.round(v+(255-v)*amt)))}
+  return "rgb("+f(r)+","+f(g)+","+f(b)+")"}
+function avatar(c){
+  if(c.image){return '<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'">'}
+  var base=c.color||"#ffd1e1";
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(c.name)+'">'+
+   '<rect width="100" height="100" fill="'+shade(base,.35)+'"/>'+
+   '<circle cx="50" cy="56" r="30" fill="#fff6f0"/>'+
+   '<path d="M20 52 Q22 18 50 18 Q78 18 80 52 Q66 36 50 36 Q34 36 20 52Z" fill="'+base+'"/>'+
+   '<circle cx="39" cy="58" r="3.6" fill="#5a4a5e"/><circle cx="61" cy="58" r="3.6" fill="#5a4a5e"/>'+
+   '<ellipse cx="32" cy="66" rx="5" ry="3" fill="#ffb3c7" opacity=".7"/><ellipse cx="68" cy="66" rx="5" ry="3" fill="#ffb3c7" opacity=".7"/>'+
+   '<path d="M44 68 Q50 73 56 68" stroke="#5a4a5e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+}
+
+function render(){
+  shown=chars.filter(function(c){return !gender||c.gender===gender});
+  var mode=$("sort").value;
+  if(mode==="new")shown.reverse();
+  if(mode==="name")shown.sort(function(a,b){return sortKey(a).localeCompare(sortKey(b),"ja")});
+  $("count").textContent=shown.length+" / "+chars.length+" 人";
+  $("empty").hidden=shown.length>0;
+  $("grid").innerHTML=shown.map(function(c,i){
+    var no=("00"+(chars.indexOf(c)+1)).slice(-3);
+    return '<button class="item" style="--c:'+esc(c.color)+'" data-i="'+i+'">'+
+      '<div class="ico">'+avatar(c)+'</div><div class="no">No.'+no+'</div><div class="nm">'+esc(c.name)+'</div></button>';
+  }).join("");
+}
+
+// 読みがあれば読み、なければ名前(カタカナ名)で並べる。カタカナはひらがなに揃えて比べる
+function sortKey(c){
+  return (c.kana||c.name||"").replace(/[ァ-ヶ]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0x60)});
+}
+function chips(arr,cls){return (arr||[]).map(function(x){return '<span class="chip '+cls+'">'+esc(x)+'</span>'}).join("")}
+function open(i){
+  current=i; var c=shown[i];
+  $("modal").style.setProperty("--c",c.color);
+  $("modal").innerHTML=
+   '<button class="close" aria-label="閉じる" id="x">✕</button>'+
+   '<div class="hero"><div class="pic">'+avatar(c)+'</div></div>'+
+   '<div class="body">'+
+     '<div class="name-box">'+(c.kana?'<div class="k">'+esc(c.kana)+'</div>':"")+'<h2>'+esc(c.name)+'</h2><div class="t">'+esc(c.tagline).replace(/、/g,"、<br>")+'</div></div>'+
+     stats(c)+
+     text("詳細",c.detail)+text("口調",c.tone)+
+     list("好きなもの",c.likes,"like")+list("苦手なもの",c.dislikes,"")+
+     (c.color?'<div class="sec"><h3>イメージカラー</h3><div class="swatch"><i></i><code>'+esc(c.color)+'</code></div></div>':"")+
+     prompt("プロンプト(衣装あり)",c.promptDressed)+prompt("プロンプト(衣装なし)",c.promptUndressed)+
+   '</div>';
+  $("ov").classList.add("on");
+  $("x").onclick=close;
+  $("modal").onclick=function(e){
+    var b=e.target.closest(".copy"); if(!b)return;
+    var t=b.parentNode.nextElementSibling.textContent;
+    copyText(t,function(ok){b.textContent=ok?"コピーしました":"コピーできません";setTimeout(function(){b.textContent="コピー"},1500)});
+  };
+}
+function stats(c){
+  var items=[["年齢",c.age||"不明"],["身長",c.height||"不明"],["性別",c.gender||"不明"]];
+  return '<div class="sec"><div class="stats">'+items.map(function(x){return '<div><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'}).join("")+'</div></div>';
+}
+function text(label,v){return v?'<div class="sec"><h3>'+label+'</h3><p>'+esc(v)+'</p></div>':""}
+function list(label,arr,cls){return arr&&arr.length?'<div class="sec"><h3>'+label+'</h3><div class="chips">'+chips(arr,cls)+'</div></div>':""}
+function prompt(label,v){return v?'<div class="sec"><div class="prm-h"><span>'+label+'</span><button class="copy">コピー</button></div><div class="prm">'+esc(v)+'</div></div>':""}
+function copyText(t,cb){
+  try{navigator.clipboard.writeText(t).then(function(){cb(true)},function(){fallback()})}catch(e){fallback()}
+  function fallback(){try{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();var ok=document.execCommand("copy");document.body.removeChild(a);cb(ok)}catch(e){cb(false)}}
+}
+function close(){$("ov").classList.remove("on")}
+
+$("grid").addEventListener("click",function(e){var b=e.target.closest(".item");if(b)open(+b.dataset.i)});
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))close()});
+document.addEventListener("keydown",function(e){
+  if(!$("ov").classList.contains("on"))return;
+  if(e.key==="Escape")close();
+});
+$("sort").addEventListener("change",render);
+$("seg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  gender=b.dataset.g;
+  Array.prototype.forEach.call($("seg").children,function(x){x.classList.toggle("on",x===b)});
+  render();
+});
+
+fetch("characters.json").then(function(r){return r.json()}).then(function(d){chars=d;render()})
+ .catch(function(){$("empty").hidden=false;$("empty").textContent="データを読み込めませんでした"});
+</script>
+</body>
+</html>
